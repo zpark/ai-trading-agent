@@ -29,3 +29,11 @@ llm_requests.log
 trading_history.log
 *.log
 diary.jsonl
+
+# Docker volumes
+data/
+logs/
+
+# Deployment artifacts
+*.tar.gz
+*.zip

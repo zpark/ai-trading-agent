@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  nocturne-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+    image: nocturne-trading-agent:latest
+    container_name: nocturne-agent
+    restart: unless-stopped
+
+    # Environment variables from .env file
+    env_file:
+      - .env
+
+    # API port exposure
+    ports:
+      - "${API_PORT:-3000}:3000"
+
+    # Optional: Override command line arguments
+    # Uncomment and customize as needed
+    # command: ["--assets", "BTC", "ETH", "SOL", "--interval", "5m"]
+
+    # Optional: Mount volumes for persistent data
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/diary?limit=1"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

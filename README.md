@@ -11,7 +11,7 @@ This project implements an AI-powered trading agent that leverages LLM models to
 - [Env Configuration](#env-configuration)
 - [Usage](#usage)
 - [Tool Calling](#tool-calling)
-- [Deployment to EigenCloud](#deployment-to-eigencloud)
+- [Deployment](#deployment)
 
 ## Disclaimer
 
@@ -69,10 +69,45 @@ docker run --rm -p 3000:3000 --env-file .env trading-agent
 # Now: curl http://localhost:3000/diary
 ```
 
+Or use docker-compose for easier management:
+```bash
+docker-compose up -d
+# View logs: docker-compose logs -f
+# Stop: docker-compose down
+```
+
+Quick start script (automates Docker setup):
+```bash
+bash scripts/quick-start.sh
+```
+
 ## Tool Calling
 The agent can dynamically fetch any TAAPI indicator (e.g., EMA, RSI) via tool calls. See [TAAPI Indicators](https://taapi.io/indicators/) and [EMA Example](https://taapi.io/indicators/exponential-moving-average/) for details.
 
-## Deployment to EigenCloud
+## Deployment
+
+For comprehensive deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
+
+### Quick Deployment Options
+
+**Option 1: Quick Start Script (Recommended for Docker)**
+```bash
+bash scripts/quick-start.sh
+```
+
+**Option 2: Docker Compose**
+```bash
+cp .env.example .env
+# Edit .env with your API keys
+docker-compose up -d
+```
+
+**Option 3: EigenCloud (TEE)**
+```bash
+eigenx app deploy
+```
+
+### Deployment to EigenCloud
 
 EigenCloud (via EigenX CLI) allows deploying this trading agent in a Trusted Execution Environment (TEE) with secure key management.
 
